@@ -60,6 +60,11 @@ const statusMeta: Record<string, { label: string; className: string; dot: string
     className: 'bg-brand-ink text-white',
     dot: 'bg-white/50',
   },
+  removed: {
+    label: 'Removed',
+    className: 'bg-destructive text-white',
+    dot: 'bg-white/60',
+  },
 }
 
 /**
@@ -471,7 +476,7 @@ function ReelPreviewPanel({
               <Button
                 type="button"
                 className="h-10 flex-1 rounded-full"
-                disabled={busy}
+                disabled={busy || reel.status === 'removed'}
                 onClick={() => onEdit(reel)}
               >
                 <Pencil className="size-4" />
@@ -489,15 +494,21 @@ function ReelPreviewPanel({
                 <Trash2 className="size-4" />
               </Button>
             </div>
-            <Button
-              type="button"
-              variant="outline"
-              className="h-10 w-full rounded-full"
-              disabled={busy}
-              onClick={() => onToggleStatus(reel)}
-            >
-              {reel.status === 'published' ? 'Unpublish' : 'Publish reel'}
-            </Button>
+            {reel.status === 'removed' ? (
+              <p className="text-center text-xs text-muted-foreground">
+                SendAGift removed this reel after a report. It can no longer be edited or published.
+              </p>
+            ) : (
+              <Button
+                type="button"
+                variant="outline"
+                className="h-10 w-full rounded-full"
+                disabled={busy}
+                onClick={() => onToggleStatus(reel)}
+              >
+                {reel.status === 'published' ? 'Unpublish' : 'Publish reel'}
+              </Button>
+            )}
           </div>
         ) : null
       }
@@ -695,7 +706,8 @@ function ReelRow({
       <div className="mt-2.5 flex gap-1.5 px-1 pb-1">
         <button
           type="button"
-          disabled={busy}
+          disabled={busy || reel.status === 'removed'}
+          title={reel.status === 'removed' ? 'Removed by SendAGift after a report.' : undefined}
           onClick={onToggleStatus}
           className={cn(
             'flex h-8 flex-1 items-center justify-center gap-1.5 rounded-md text-[11px] font-bold tracking-[0.08em] uppercase transition-colors disabled:opacity-50',
@@ -709,7 +721,7 @@ function ReelRow({
         </button>
         <button
           type="button"
-          disabled={busy}
+          disabled={busy || reel.status === 'removed'}
           onClick={onEdit}
           aria-label="Edit reel"
           className="flex size-8 items-center justify-center rounded-md border-2 border-brand-ink/15 text-brand-ink transition-colors hover:border-brand-ink hover:bg-brand-ink hover:text-white disabled:opacity-50 dark:text-foreground"

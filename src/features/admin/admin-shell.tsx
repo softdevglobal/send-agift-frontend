@@ -24,14 +24,17 @@ import { InboxProvider, useSharedInbox } from '@/features/messaging'
 import type { UserRole } from '@/lib/auth'
 import { cn } from '@/lib/utils'
 import { ReauthDialog } from './reauth-dialog'
+import { useOpenReportCount } from './use-open-reports'
 
 function AdminNavLinks({
   onNavigate,
   unreadMessages,
+  openReports,
   role,
 }: {
   onNavigate?: () => void
   unreadMessages: number
+  openReports: number
   role: UserRole | null
 }) {
   // Some sections (games and competitions) are for superadmins only.
@@ -84,6 +87,12 @@ function AdminNavLinks({
                         {unreadMessages > 99 ? '99+' : unreadMessages}
                       </span>
                     ) : null}
+                    {item.showsOpenReports && openReports > 0 ? (
+                      <span className="flex h-5 min-w-5 items-center justify-center rounded-md bg-amber-300 px-1.5 text-[10px] font-bold text-amber-950">
+                        <span className="sr-only">Open reports: </span>
+                        {openReports > 99 ? '99+' : openReports}
+                      </span>
+                    ) : null}
                   </>
                 )}
               </NavLink>
@@ -114,6 +123,7 @@ function AdminShellLayout() {
   const { role, logout } = useAuth()
   const { unreadTotal } = useSharedInbox()
   const location = useLocation()
+  const openReports = useOpenReportCount(location.pathname)
   const [menuOpen, setMenuOpen] = useState(false)
   const [admin, setAdmin] = useState<Admin | null>(null)
   const [signOutOpen, setSignOutOpen] = useState(false)
@@ -184,6 +194,7 @@ function AdminShellLayout() {
           <AdminNavLinks
             onNavigate={() => setMenuOpen(false)}
             unreadMessages={unreadTotal}
+            openReports={openReports}
             role={role}
           />
         </div>

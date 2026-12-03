@@ -82,6 +82,12 @@ const statusMeta: Record<
     dot: 'bg-destructive',
     hint: 'Not shown to customers',
   },
+  removed: {
+    label: 'Removed',
+    tone: 'bg-destructive text-white',
+    dot: 'bg-destructive',
+    hint: 'Taken down by SendAGift after a report. It can no longer be edited',
+  },
 }
 
 export function SellerProductsPage() {
@@ -459,8 +465,10 @@ export function SellerProductsPage() {
                     <div className="mt-3 flex gap-1.5 px-1 pb-1">
                       <button
                         type="button"
-                        className="flex h-8 flex-1 items-center justify-center gap-1.5 rounded-md border-2 border-brand-ink/15 text-[11px] font-bold tracking-[0.08em] text-brand-ink uppercase transition-colors hover:border-brand-ink hover:bg-brand-ink hover:text-white dark:text-foreground"
+                        className="flex h-8 flex-1 items-center justify-center gap-1.5 rounded-md border-2 border-brand-ink/15 text-[11px] font-bold tracking-[0.08em] text-brand-ink uppercase transition-colors hover:border-brand-ink hover:bg-brand-ink hover:text-white disabled:pointer-events-none disabled:opacity-50 dark:text-foreground"
                         aria-label={`Edit ${product.name}`}
+                        disabled={product.status === 'removed'}
+                        title={product.status === 'removed' ? 'Removed by SendAGift. It can no longer be edited.' : undefined}
                         onClick={() => handleEdit(product.id)}
                       >
                         <Pencil className="size-3.5" />
@@ -602,6 +610,7 @@ function ProductPreviewPanel({
             <Button
               type="button"
               className="h-10 flex-1 rounded-full"
+              disabled={product.status === 'removed'}
               onClick={() => onEdit(product)}
             >
               <Pencil className="size-4" />

@@ -295,7 +295,8 @@ export type ShopInput = {
   pickup_enabled?: boolean
 }
 
-export type ProductStatus = 'draft' | 'published' | 'paused' | 'rejected'
+/** `removed` is set only by SendAGift's team, after a report. */
+export type ProductStatus = 'draft' | 'published' | 'paused' | 'rejected' | 'removed'
 
 export type CustomerTypeVisibility = 'personal' | 'corporate' | 'both'
 
@@ -1093,7 +1094,8 @@ export type ReelDetails = {
   caption?: string | null
   hashtags: string[]
   visibility: 'public' | 'private'
-  status: 'draft' | 'published' | 'archived'
+  /** `removed`: taken down by SendAGift's team after a report. */
+  status: 'draft' | 'published' | 'archived' | 'removed'
   duration_ms?: number | null
   view_count: number
   like_count?: number

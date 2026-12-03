@@ -1,9 +1,12 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { ShoppingBag } from 'lucide-react'
 import { useParams } from 'react-router-dom'
 
 import { BackLink } from '@/components/common/back-link'
 import { getAdminCustomer, type AdminCustomerRecord } from '@/api/admin'
+import { setAdminCustomerStatus } from '@/api/moderation'
+import { ConfirmDialog } from '@/components/common/confirm-dialog'
+import { Button } from '@/components/ui/button'
 import { getCustomerGameEntries, type GameEntriesWallet } from '@/api/game-entries'
 import { FormAlert } from '@/components/common/form-alert'
 import { PageNav, TABLE_PAGE_SIZE, usePagedList } from '@/components/common/page-nav'
@@ -24,7 +27,10 @@ export function AdminCustomerDetailPage() {
   const [customer, setCustomer] = useState<AdminCustomerRecord | null>(null)
   const [wallet, setWallet] = useState<GameEntriesWallet | null>(null)
   const [error, setError] = useState<string | null>(null)
+  const [notice, setNotice] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
+  const [pending, setPending] = useState<'suspended' | 'active' | null>(null)
+  const [saving, setSaving] = useState(false)
   const orderPages = usePagedList(customer?.orders ?? [], TABLE_PAGE_SIZE, customerId)
   const recipientPages = usePagedList(customer?.recipients ?? [], TABLE_PAGE_SIZE, customerId)
   const savedPages = usePagedList(customer?.saved_gifts ?? [], TABLE_PAGE_SIZE, customerId)
@@ -59,6 +65,33 @@ export function AdminCustomerDetailPage() {
   }, [customerId])
 
   const name = customer?.display_name?.trim() || customer?.email || 'Customer'
+
+  const reload = useCallback(async () => {
+    const record = await getAdminCustomer(customerId)
+    setCustomer(record)
+  }, [customerId])
+
+  async function confirmStatus() {
+    if (!pending || !customer) return
+    const next = pending
+    setSaving(true)
+    setNotice(null)
+    try {
+      await setAdminCustomerStatus(customer.id, next)
+      await reload()
+      setError(null)
+      setNotice(
+        next === 'suspended'
+          ? `${name} is suspended and signed out everywhere. Their comments and reviews are hidden.`
+          : `${name} can sign in again.`,
+      )
+    } catch (err) {
+      setError(getErrorMessage(err, 'Could not update this customer.'))
+    } finally {
+      setSaving(false)
+      setPending(null)
+    }
+  }
   const recipients = customer?.recipients ?? []
   const saved = customer?.saved_gifts ?? []
   const orders = customer?.orders ?? []
@@ -68,7 +101,7 @@ export function AdminCustomerDetailPage() {
       <BackLink to="/admin/customers" label="All customers" className="mb-4" />
 
       {loading ? <Loading /> : null}
-      <FormAlert error={error} className="mb-4" />
+      <FormAlert error={error} notice={notice} className="mb-4" />
 
       {customer ? (
         <div className="space-y-5">
@@ -76,9 +109,33 @@ export function AdminCustomerDetailPage() {
             title={name}
             description={`${customer.email} · ${readable(customer.customer_type)} · ${customer.country_name}`}
             action={
-              <StatusPill tone={customer.status === 'active' ? 'good' : 'neutral'}>
-                {readable(customer.status)}
-              </StatusPill>
+              <div className="flex flex-wrap items-center justify-end gap-2">
+                <StatusPill tone={customer.status === 'active' ? 'good' : customer.status === 'suspended' ? 'bad' : 'neutral'}>
+                  {readable(customer.status)}
+                </StatusPill>
+                {customer.status === 'active' ? (
+                  <Button
+                    type="button"
+                    variant="destructive"
+                    size="sm"
+                    className="h-9 rounded-full px-4"
+                    disabled={saving}
+                    onClick={() => setPending('suspended')}
+                  >
+                    Suspend
+                  </Button>
+                ) : customer.status === 'suspended' ? (
+                  <Button
+                    type="button"
+                    size="sm"
+                    className="h-9 rounded-full bg-white px-4 text-brand-ink hover:bg-white/90"
+                    disabled={saving}
+                    onClick={() => setPending('active')}
+                  >
+                    Let back in
+                  </Button>
+                ) : null}
+              </div>
             }
           />
 
@@ -233,6 +290,23 @@ export function AdminCustomerDetailPage() {
           </AdminRecordSection>
         </div>
       ) : null}
+
+      <ConfirmDialog
+        open={pending !== null}
+        onOpenChange={(open) => {
+          if (!open && !saving) setPending(null)
+        }}
+        tone={pending === 'suspended' ? 'danger' : 'default'}
+        title={pending === 'suspended' ? 'Suspend this customer?' : 'Let this customer back in?'}
+        description={
+          pending === 'suspended'
+            ? `${name} is signed out on every device and cannot sign in. Their reel comments and reviews are hidden until you let them back in.`
+            : `${name} can sign in again, and their comments and reviews show again.`
+        }
+        confirmLabel={pending === 'suspended' ? 'Suspend' : 'Let back in'}
+        busy={saving}
+        onConfirm={() => void confirmStatus()}
+      />
     </>
   )
 }
