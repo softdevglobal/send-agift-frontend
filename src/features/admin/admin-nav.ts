@@ -1,5 +1,6 @@
 import {
   Crown,
+  Flag,
   Gamepad2,
   Gift,
   Globe2,
@@ -29,6 +30,8 @@ export type AdminNavItem = {
   soon?: boolean
   /** Shows the unread-messages count beside the label. */
   showsUnread?: boolean
+  /** Shows how many reports are waiting for a decision. */
+  showsOpenReports?: boolean
 }
 
 export type AdminNavGroup = {
@@ -47,6 +50,7 @@ export const adminNavGroups: AdminNavGroup[] = [
     label: 'Support',
     items: [
       { to: '/admin/inbox', label: 'Inbox', icon: MessageSquare, showsUnread: true },
+      { to: '/admin/reports', label: 'Reports', icon: Flag, showsOpenReports: true },
     ],
   },
   {

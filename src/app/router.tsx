@@ -18,6 +18,8 @@ import { AdminCountriesPage } from '@/pages/admin-countries-page'
 import { AdminCountryDetailPage } from '@/pages/admin-country-detail-page'
 import { AdminCustomerDetailPage } from '@/pages/admin-customer-detail-page'
 import { AdminCustomersPage } from '@/pages/admin-customers-page'
+import { AdminReportDetailPage } from '@/pages/admin-report-detail-page'
+import { AdminReportsPage } from '@/pages/admin-reports-page'
 import { AdminAdvertisingPage } from '@/pages/admin-advertising-page'
 import { AdminGamesControlPage } from '@/pages/admin-games-control-page'
 import { AdminDashboardPage } from '@/pages/admin-dashboard-page'
@@ -377,6 +379,8 @@ export function AppRouter() {
         <Route path="sellers/:sellerId" element={<AdminSellerDetailPage />} />
         <Route path="customers" element={<AdminCustomersPage />} />
         <Route path="customers/:customerId" element={<AdminCustomerDetailPage />} />
+        <Route path="reports" element={<AdminReportsPage />} />
+        <Route path="reports/:reportId" element={<AdminReportDetailPage />} />
         <Route path="advertising" element={<AdminAdvertisingPage />} />
         <Route path="games-control" element={<AdminGamesControlPage />} />
         <Route path="points/*" element={<Navigate to="/admin/advertising" replace />} />
