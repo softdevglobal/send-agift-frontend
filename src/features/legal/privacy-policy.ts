@@ -51,6 +51,13 @@ export const privacyPolicy: Policy = {
       ],
     },
     {
+      heading: 'Automated access to games and game entries',
+      blocks: [
+        'When games or game entries are available, the service uses your date of birth or age and the country, state or region you provide to apply the relevant age and location rules. This determines whether the feature is available to your account.',
+        'If those details are incorrect or you think a feature has been restricted in error, contact support@sendagift.win to request a correction or ask us to look into the outcome. Do not send identity documents in your first email.',
+      ],
+    },
+    {
       heading: 'Who receives information',
       blocks: [
         {
