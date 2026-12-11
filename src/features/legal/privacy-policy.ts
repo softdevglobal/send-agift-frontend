@@ -6,10 +6,10 @@ export const privacyPolicy: Policy = {
   title: 'Privacy Policy',
   summary: 'How SendAGift handles personal information, and how to request access, correction or account deletion.',
   audience: 'customer',
-  version: '1.2',
+  version: '1.3',
   status: 'Published',
-  updated: '13 November 2026',
-  effective: '13 November 2026',
+  updated: '11 December 2026',
+  effective: '11 December 2026',
   intro: [
     'This policy applies to the SendAGift app and sendagift.win website, published by Soft Dev Global. It explains the information used for accounts, gift shopping, delivery, payments, messaging, reviews, advertising packages, game entries, games and competitions, where those features are available. Contact support@sendagift.win for privacy questions or requests.',
   ],
@@ -48,6 +48,13 @@ export const privacyPolicy: Policy = {
       blocks: [
         'We use information to operate accounts and sign-in, display and fulfil orders, process payments and refunds, manage deliveries and recipients, provide messaging and customer support, publish contributions you choose to share, and administer available memberships, advertising packages, game entries, games and competitions. Your country, state or region and age decide whether games and game entries are available to you; we do not work out your state from your network address. We also use necessary information to secure the service, prevent abuse, enforce eligibility rules, investigate complaints and comply with applicable obligations.',
         'Information required to complete an order or secure an account is necessary for those services. Optional profile details, content uploads and notification permission can be declined, although the related feature may then be unavailable. Where applicable law requires a legal basis, processing is connected to providing the requested service, meeting legal obligations, protecting legitimate operational and security interests, or consent for optional processing that requires it.',
+      ],
+    },
+    {
+      heading: 'Automated access to games and game entries',
+      blocks: [
+        'When games or game entries are available, the service uses your date of birth or age and the country, state or region you provide to apply the relevant age and location rules. This determines whether the feature is available to your account.',
+        'If those details are incorrect or you think a feature has been restricted in error, contact support@sendagift.win to request a correction or ask us to look into the outcome. Do not send identity documents in your first email.',
       ],
     },
     {
