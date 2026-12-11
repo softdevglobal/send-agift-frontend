@@ -6,10 +6,10 @@ export const privacyPolicy: Policy = {
   title: 'Privacy Policy',
   summary: 'How SendAGift handles personal information, and how to request access, correction or account deletion.',
   audience: 'customer',
-  version: '1.2',
+  version: '1.3',
   status: 'Published',
-  updated: '13 November 2026',
-  effective: '13 November 2026',
+  updated: '11 December 2026',
+  effective: '11 December 2026',
   intro: [
     'This policy applies to the SendAGift app and sendagift.win website, published by Soft Dev Global. It explains the information used for accounts, gift shopping, delivery, payments, messaging, reviews, advertising packages, game entries, games and competitions, where those features are available. Contact support@sendagift.win for privacy questions or requests.',
   ],
